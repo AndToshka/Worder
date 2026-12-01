@@ -248,6 +248,18 @@ public class Settings extends BaseActivity {
         finish();
     }
 
+    private void logPackages() {
+        StringBuilder sb = new StringBuilder("packages: [");
+        for (int i = 0; i < packages.size(); i++) {
+            sb.append(packages.get(i));
+            if (i < packages.size() - 1) {
+                sb.append(", ");
+            }
+        }
+        sb.append("]");
+        android.util.Log.d("Settings", sb.toString());
+    }
+
     private void switchIcon(String aliasName) {
         try {
             PackageManager pm = getPackageManager();
